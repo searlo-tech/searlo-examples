@@ -14,7 +14,7 @@ Every example in this repository was run against the live API before it was comm
 
 ## Get an API key
 
-Sign up at [searlo.tech](https://searlo.tech) (3,000 free credits, no card), then create a key in the dashboard under API Keys. Examples read it from the environment:
+Sign up at [searlo.tech](https://searlo.tech/?utm_source=github&utm_medium=referral&utm_campaign=2026-12-examples&utm_content=Y-002) (3,000 free credits, no card), then create a key in the dashboard under API Keys. Examples read it from the environment:
 
 ```bash
 export SEARLO_API_KEY=sk_your_api_key

@@ -1,0 +1,31 @@
+# Searlo examples
+
+[Searlo](https://searlo.tech) is a search data API for developers and AI agents: web, image, news, maps and scholarly search, page reading and more, behind one API key with pay-as-you-go credits. Searlo is an independent service. It is not a Google product and is not affiliated with Google.
+
+Every example in this repository was run against the live API before it was committed (see [VERIFIED.md](VERIFIED.md)).
+
+| Example | What it shows | Credits per run |
+|---|---|---|
+| [web-search-quickstart](web-search-quickstart) | The native web search endpoint from curl, Python and Node | 1 |
+| [custom-search-migration](custom-search-migration) | Google's own client libraries (Python, Node) pointed at Searlo's Custom Search JSON API endpoint, with paging, `siteSearch` and error checks | 7 |
+| [langchain-agent](langchain-agent) | `langchain-searlo` as a LangChain tool, called directly or from an agent | 1 |
+| [maps-leads-to-csv](maps-leads-to-csv) | Local businesses and the contacts their own sites publish, written to CSV | see example |
+| [mcp-config](mcp-config) | MCP client configs (Claude Desktop, Cursor, VS Code) and a `tools/list` check | 0 |
+
+## Get an API key
+
+Sign up at [searlo.tech](https://searlo.tech) (3,000 free credits, no card), then create a key in the dashboard under API Keys. Examples read it from the environment:
+
+```bash
+export SEARLO_API_KEY=sk_your_api_key
+```
+
+Never commit a key. `.env` is git-ignored here.
+
+## Links
+
+- API reference: https://searlo.tech/docs (Markdown: https://searlo.tech/docs/full.md)
+- Machine-readable summary: https://searlo.tech/llms.txt
+- MCP server: https://searlo.tech/mcp
+
+Licensed under the MIT License.

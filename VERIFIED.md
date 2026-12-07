@@ -16,6 +16,7 @@ Every example was run against the live API on 2026-12-07 before it was committed
 | vercel-ai-sdk-tool | `node run.mjs` (ai 7.1.1, zod 4.6.7, no LLM key) | 03:35:18Z | 0 | tool execute() returned 3 results; 1 credit |
 | n8n-workflow | `curl -G .../search/web --data-urlencode "q=n8n workflow automation" -d limit=5` | 03:35:56Z | 0 | HTTP 200; the request the workflow describes works; not executed inside n8n |
 | n8n-workflow | `python check.py` (requests 2.34.2) | 03:35:47Z | 0 | workflow JSON parses, no inline key, same request returned 5 items; 1 credit |
+| python-rag | `python rag.py` (requests 2.34.2, no LLM) | 03:37:11Z | 0 | 3 pages read, 19 chunks ranked, top 3 printed; 4 credits |
 
 Notes:
 - Credits used across all runs on 2026-12-07 (including reruns during development): 38, measured from the account balance.

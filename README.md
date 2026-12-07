@@ -9,6 +9,7 @@ Every example in this repository was run against the live API before it was comm
 | [web-search-quickstart](web-search-quickstart) | The native web search endpoint from curl, Python and Node | 1 |
 | [custom-search-migration](custom-search-migration) | Google's own client libraries (Python, Node) pointed at Searlo's Custom Search JSON API endpoint, with paging, `siteSearch` and error checks | 3 per script |
 | [langchain-agent](langchain-agent) | `langchain-searlo` as a LangChain tool, called directly and as an agent runtime calls it (no LLM key) | 2 |
+| [langgraph-agent](langgraph-agent) | A LangGraph graph whose `ToolNode` calls Searlo through `langchain-searlo`, driven by a hand-made tool call (no LLM key) | 1 |
 | [maps-leads-to-csv](maps-leads-to-csv) | Local businesses and the contacts their own sites publish, written to CSV | 9 |
 | [mcp-config](mcp-config) | MCP client configs (Claude Desktop, Cursor, VS Code) and a `tools/list` check | 0 |
 

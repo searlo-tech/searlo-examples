@@ -17,8 +17,13 @@ Every example was run against the live API on 2026-12-07 before it was committed
 | n8n-workflow | `curl -G .../search/web --data-urlencode "q=n8n workflow automation" -d limit=5` | 03:35:56Z | 0 | HTTP 200; the request the workflow describes works; not executed inside n8n |
 | n8n-workflow | `python check.py` (requests 2.34.2) | 03:35:47Z | 0 | workflow JSON parses, no inline key, same request returned 5 items; 1 credit |
 | python-rag | `python rag.py` (requests 2.34.2, no LLM) | 03:37:11Z | 0 | 3 pages read, 19 chunks ranked, top 3 printed; 4 credits |
+| batch-search-to-csv | `python test_retry.py` | 03:37:30Z | 0 | offline retry check (Retry-After, backoff) passed; 0 credits |
+| batch-search-to-csv | `python batch_search.py` (requests 2.34.2) | 03:37:41Z | 0 | 3 keywords, 15 rows written to results.csv; 3 credits; no 429/503 occurred |
 
 Notes:
+- Credits used by the langgraph-agent, vercel-ai-sdk-tool, n8n-workflow, python-rag and batch-search-to-csv runs, including development reruns: 21, measured from GET /credits/balance before and after.
+- n8n-workflow was not executed inside n8n; only the JSON and the request it describes were checked.
+- The LLM wiring shown in langgraph-agent, vercel-ai-sdk-tool and python-rag is optional code that was not run (no LLM key).
 - Credits used across all runs on 2026-12-07 (including reruns during development): 38, measured from the account balance.
 - The MCP endpoint lists 17 tools; the Markdown API docs (full.md) say 16. The README for mcp-config states the observed 17.
 - The langchain-agent example does not wire into an LLM agent: no LLM key was available, so that part was not run and is not included.

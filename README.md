@@ -13,6 +13,7 @@ Every example in this repository was run against the live API before it was comm
 | [vercel-ai-sdk-tool](vercel-ai-sdk-tool) | A Searlo web-search `tool()` (zod schema) for the Vercel AI SDK, run through its `execute()` (no LLM key) | 1 |
 | [n8n-workflow](n8n-workflow) | An importable n8n workflow: HTTP Request node (Header Auth credential) calling web search, results mapped to items. Not executed inside n8n; the request it describes was verified | 1 per execution |
 | [python-rag](python-rag) | Search, read the top 3 pages with `/scrape`, chunk and rank passages by keyword score (no LLM; shows where one goes) | 4 |
+| [batch-search-to-csv](batch-search-to-csv) | A keyword list searched one by one, with `Retry-After`-aware retries on 429/503, written to CSV | 3 |
 | [maps-leads-to-csv](maps-leads-to-csv) | Local businesses and the contacts their own sites publish, written to CSV | 9 |
 | [mcp-config](mcp-config) | MCP client configs (Claude Desktop, Cursor, VS Code) and a `tools/list` check | 0 |
 

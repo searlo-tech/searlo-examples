@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "searlo": {
+      "url": "https://api.searlo.tech/api/v1/mcp",
+      "headers": {
+        "X-API-Key": "sk_your_api_key"
+      }
+    }
+  }
+}

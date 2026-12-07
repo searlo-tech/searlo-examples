@@ -11,3 +11,10 @@ Every example was run against the live API on 2026-12-07 before it was committed
 | custom-search-migration/node | `node check.mjs` (googleapis 170.1.0) | 02:38:14Z | 0 | paging, siteSearch and linkSite 400 checks passed |
 | langchain-agent | `.venv/Scripts/python search_tool.py` (langchain-searlo 0.1.0, no LLM key) | 02:39:11Z | 0 | tool invoked directly and via tool call; 3 results, ToolMessage with artifact |
 | maps-leads-to-csv | `python maps_leads.py` | 02:39:38Z | 0 | 5 places, 4 with website, 3 with email, leads.csv written; 9 credits |
+| mcp-config | `python list_tools.py` (MCP tools/list) | 02:40:38Z | 0 | endpoint listed 17 tools; balance unchanged (0 credits) |
+
+Notes:
+- Credits used across all runs on 2026-12-07 (including reruns during development): 38, measured from the account balance.
+- The MCP endpoint lists 17 tools; the Markdown API docs (full.md) say 16. The README for mcp-config states the observed 17.
+- The langchain-agent example does not wire into an LLM agent: no LLM key was available, so that part was not run and is not included.
+- Config files in mcp-config were checked as valid JSON against the documented snippets, not loaded into each client.

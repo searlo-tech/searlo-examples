@@ -19,6 +19,8 @@ Every example was run against the live API on 2026-12-07 before it was committed
 | python-rag | `python rag.py` (requests 2.34.2, no LLM) | 03:37:11Z | 0 | 3 pages read, 19 chunks ranked, top 3 printed; 4 credits |
 | batch-search-to-csv | `python test_retry.py` | 03:37:30Z | 0 | offline retry check (Retry-After, backoff) passed; 0 credits |
 | batch-search-to-csv | `python batch_search.py` (requests 2.34.2) | 03:37:41Z | 0 | 3 keywords, 15 rows written to results.csv; 3 credits; no 429/503 occurred |
+| openai-agents-tool | `.venv/Scripts/python tool.py` (openai-agents 0.26.2, no OpenAI key) | 05:09:15Z | 0 | strict schema printed; on_invoke_tool returned 3 results |
+| llamaindex-tool | `.venv/Scripts/python tool.py` (llama-index-core 0.14.26, no LLM key; SQLAlchemy 2.1.10 reinstalled as pure Python, see its README) | 05:11:10Z | 0 | schema printed; FunctionTool.call returned 3 results |
 
 Notes:
 - Credits used by the langgraph-agent, vercel-ai-sdk-tool, n8n-workflow, python-rag and batch-search-to-csv runs, including development reruns: 21, measured from GET /credits/balance before and after.
@@ -28,3 +30,4 @@ Notes:
 - The MCP endpoint lists 17 tools; the Markdown API docs (full.md) say 16. The README for mcp-config states the observed 17.
 - The langchain-agent example does not wire into an LLM agent: no LLM key was available, so that part was not run and is not included.
 - Config files in mcp-config were checked as valid JSON against the documented snippets, not loaded into each client.
+- openai-agents-tool and llamaindex-tool: 2 credits together (balance 411,678 before, 411,677 available + 1 reserved after). The first llamaindex-tool attempts stopped at import (Windows Application Control blocked SQLAlchemy's compiled module) and made no API call. Their agent/LLM wiring was not run.

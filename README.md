@@ -11,6 +11,8 @@ Every example in this repository was run against the live API before it was comm
 | [langchain-agent](langchain-agent) | `langchain-searlo` as a LangChain tool, called directly and as an agent runtime calls it (no LLM key) | 2 |
 | [langgraph-agent](langgraph-agent) | A LangGraph graph whose `ToolNode` calls Searlo through `langchain-searlo`, driven by a hand-made tool call (no LLM key) | 1 |
 | [vercel-ai-sdk-tool](vercel-ai-sdk-tool) | A Searlo web-search `tool()` (zod schema) for the Vercel AI SDK, run through its `execute()` (no LLM key) | 1 |
+| [llamaindex-tool](llamaindex-tool) | A LlamaIndex `FunctionTool` from one Python function calling Searlo web search, called the way an agent calls it (no LLM key) | 1 |
+| [openai-agents-tool](openai-agents-tool) | An OpenAI Agents SDK `@function_tool` calling Searlo web search, invoked through `on_invoke_tool` as the Runner does (no OpenAI key) | 1 |
 | [n8n-workflow](n8n-workflow) | An importable n8n workflow: HTTP Request node (Header Auth credential) calling web search, results mapped to items. Not executed inside n8n; the request it describes was verified | 1 per execution |
 | [python-rag](python-rag) | Search, read the top 3 pages with `/scrape`, chunk and rank passages by keyword score (no LLM; shows where one goes) | 4 |
 | [batch-search-to-csv](batch-search-to-csv) | A keyword list searched one by one, with `Retry-After`-aware retries on 429/503, written to CSV | 3 |

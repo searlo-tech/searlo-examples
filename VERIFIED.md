@@ -14,6 +14,8 @@ Every example was run against the live API on 2026-12-07 before it was committed
 | mcp-config | `python list_tools.py` (MCP tools/list) | 02:40:38Z | 0 | endpoint listed 17 tools; balance unchanged (0 credits) |
 | langgraph-agent | `.venv/Scripts/python graph.py` (langchain-searlo 0.1.0, langgraph 1.2.25, no LLM key) | 03:34:19Z | 0 | ToolNode ran a hand-made tool call; 3 results, credits charged 1 |
 | vercel-ai-sdk-tool | `node run.mjs` (ai 7.1.1, zod 4.6.7, no LLM key) | 03:35:18Z | 0 | tool execute() returned 3 results; 1 credit |
+| n8n-workflow | `curl -G .../search/web --data-urlencode "q=n8n workflow automation" -d limit=5` | 03:35:56Z | 0 | HTTP 200; the request the workflow describes works; not executed inside n8n |
+| n8n-workflow | `python check.py` (requests 2.34.2) | 03:35:47Z | 0 | workflow JSON parses, no inline key, same request returned 5 items; 1 credit |
 
 Notes:
 - Credits used across all runs on 2026-12-07 (including reruns during development): 38, measured from the account balance.
